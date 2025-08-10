@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us - HealthConnect AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --primary-color: #007bff;
+      --accent-color: #28a745;
+      --background-light: #f7f9fc;
+      --background-gradient-start: #e0f2f7;
+      --background-gradient-end: #d1eff5;
+      --card-bg: #ffffff;
+      --text-dark: #343a40;
+      --text-medium: #555;
+      --shadow-medium: rgba(0, 0, 0, 0.15);
+      --transition-speed: 0.3s;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--background-gradient-start), var(--background-gradient-end));
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden; /* allow vertical scroll */
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 20% 80%, rgba(0, 123, 255, 0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(40, 167, 69, 0.08) 0%, transparent 50%);
+      animation: backgroundPan 20s infinite alternate linear;
+      z-index: -1;
+    }
+
+    @keyframes backgroundPan {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-20%, -20%); }
+    }
+
+    .container {
+      max-width: 700px;
+      background: var(--card-bg);
+      padding: 40px;
+      margin: 0 auto;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px var(--shadow-medium);
+      text-align: center;
+      position: relative;
+      animation: fadeInSlideUp 0.8s ease-out forwards;
+    }
+
+    @keyframes fadeInSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: var(--primary-color);
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    h2 .icon {
+      font-size: 3rem;
+      color: var(--accent-color);
+    }
+
+    h4 {
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 1.5rem;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+
+    h4::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 100%;
+      height: 3px;
+      background-color: var(--accent-color);
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    p {
+      font-size: 1.05rem;
+      color: var(--text-medium);
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    .contact-detail-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+      color: var(--text-dark);
+      font-weight: 500;
+      background-color: var(--background-light);
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .contact-detail-item .icon {
+      color: var(--primary-color);
+      font-size: 1.3rem;
+    }
+
+    .contact-detail-item a {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .contact-detail-item a:hover {
+      color: var(--accent-color);
+      text-decoration: underline;
+    }
+
+    .social-media-links {
+      margin-top: 25px;
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .social-media-links a {
+      font-size: 2.2rem;
+      color: var(--primary-color);
+      transition: color var(--transition-speed) ease;
+    }
+
+    .social-media-links a:hover {
+      color: var(--accent-color);
+    }
+
+    .btn-back {
+      margin-top: 30px;
+      background-color: var(--primary-color);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 30px;
+      border: none;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    }
+
+    .btn-back:hover {
+      background-color: #0056b3;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 123, 255, 0.4);
+    }
+
+    .btn-back i {
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        padding: 25px;
+      }
+
+      h2 {
+        font-size: 2rem;
+        gap: 10px;
+      }
+
+      h2 .icon {
+        font-size: 2.5rem;
+      }
+
+      h4 {
+        font-size: 1.3rem;
+      }
+
+      .btn-back {
+        font-size: 0.95rem;
+        padding: 10px 20px;
+      }
+
+      .social-media-links a {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2><i class="fas fa-headset icon"></i> Get in Touch With Us</h2>
+
+    <h4>Customer Support</h4>
+    <p>Have questions or need help? Our team at HealthConnect AI is here for you!</p>
+
+    <h4>Direct Contact</h4>
+    <div class="contact-detail-item">
+      <i class="fas fa-envelope icon"></i>
+      Email: <a href="mailto:tirupatipatra2004@gmail.com">tirupatipatra2004@gmail.com</a>
+    </div>
+    <div class="contact-detail-item">
+      <i class="fas fa-phone-alt icon"></i>
+      Phone: <a href="tel:+916370124316">+916370124316</a>
+    </div>
+
+    <h4>Social Media</h4>
+    <p>Follow us for health tips, updates, and insights!</p>
+    <div class="social-media-links">
+      <a href="https://www.facebook.com/share/1AtTWYottf/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.instagram.com/tirupati.patra.188" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.x.com/@TirupatiPa52738" target="_blank"><i class="fab fa-x-twitter"></i></a>
+      <a href="https://www.linkedin.com/in/tirupati-patra?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+
+    <h4>Location</h4>
+    <p>GIET University,Gunupur,Odisha Pincode-765022</p>
+
+    <!-- Bottom Button -->
+    <button onclick="goHome()" class="btn-back">
+      <i class="fas fa-arrow-left"></i> Go to Home
+    </button>
+  </div>
+
+  <script>
+    function goHome() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "index.html";
+      }
+    }
+  </script>
+</body>
+</html>

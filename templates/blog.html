@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog Post</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <style>
+    :root {
+      --primary-color: #0d6efd;
+      --secondary-color: #6c757d;
+      --accent-color-1: #28a745; /* Green for success/highlight */
+      --accent-color-2: #ffc107; /* Yellow for warning/attention */
+      --light-bg: #f8f9fa;
+      --dark-text: #343a40;
+      --shadow-light: rgba(0,0,0,0.1);
+      --shadow-strong: rgba(0,0,0,0.2);
+    }
+
+    body {
+      background: linear-gradient(to right, var(--light-bg), #e9ecef);
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.7;
+      color: var(--dark-text);
+      overflow-x: hidden; /* Prevent horizontal scroll due to animations */
+    }
+
+    .container {
+      background-color: white;
+      padding: 60px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px var(--shadow-light);
+      margin-top: 60px;
+      margin-bottom: 60px;
+      opacity: 0; /* For fade-in animation */
+      transform: translateY(20px); /* For slight lift-up animation */
+      animation: fadeInLift 1s ease-out forwards;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeInLift {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2, h3 {
+      color: var(--dark-text);
+      font-weight: 700;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    h2::after, h3::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 50px;
+      height: 4px;
+      background-color: var(--primary-color);
+      border-radius: 2px;
+      animation: expandLine 1.5s ease-out forwards;
+    }
+
+    h3::after {
+        width: 40px;
+        background-color: var(--secondary-color);
+    }
+
+    @keyframes expandLine {
+      from { width: 0; }
+      to { width: 50px; }
+    }
+
+    .lead {
+      font-size: 1.25rem;
+      color: var(--secondary-color);
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    p {
+      margin-bottom: 1.5rem;
+    }
+
+    ol li, ul li {
+      margin-bottom: 12px;
+      padding-left: 10px;
+      position: relative;
+      animation: fadeInRight 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    /* Staggered animation for list items */
+    ol li:nth-child(1) { animation-delay: 0.2s; }
+    ol li:nth-child(2) { animation-delay: 0.4s; }
+    ol li:nth-child(3) { animation-delay: 0.6s; }
+    ol li:nth-child(4) { animation-delay: 0.8s; }
+
+    ul li:nth-child(1) { animation-delay: 1s; }
+    ul li:nth-child(2) { animation-delay: 1.2s; }
+    ul li:nth-child(3) { animation-delay: 1.4s; }
+    ul li:nth-child(4) { animation-delay: 1.6s; }
+
+
+    @keyframes fadeInRight {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    ol li::before {
+      content: counter(list-item) ".";
+      font-weight: 600;
+      color: var(--primary-color);
+      position: absolute;
+      left: -20px; /* Adjust as needed */
+      top: 0;
+    }
+
+    ul li::before {
+      content: '•';
+      font-weight: 600;
+      color: var(--primary-color);
+      position: absolute;
+      left: -10px; /* Adjust as needed */
+      top: 0;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    ol, ul {
+      list-style: none; /* Remove default bullet/number */
+      padding-left: 30px; /* Space for custom bullet/number */
+    }
+
+
+    .btn-back {
+      margin-top: 40px;
+      background-color: var(--primary-color);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      border: none;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: 600;
+      box-shadow: 0 4px 10px var(--shadow-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-back:hover {
+      background-color: #0b5ed7;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px var(--shadow-strong);
+      color: white; /* Keep color white on hover */
+    }
+
+    .btn-back::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.4);
+      opacity: 0;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: all 0.5s ease-out;
+    }
+
+    .btn-back:hover::after {
+      width: 150%;
+      height: 150%;
+      opacity: 1;
+    }
+
+    /* Background animation elements */
+    .bg-circle-1 {
+      position: absolute;
+      top: 10%;
+      left: 5%;
+      width: 100px;
+      height: 100px;
+      background: rgba(13, 110, 253, 0.1); /* Primary color with transparency */
+      border-radius: 50%;
+      animation: floatEffect 10s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    .bg-circle-2 {
+      position: absolute;
+      bottom: 15%;
+      right: 10%;
+      width: 150px;
+      height: 150px;
+      background: rgba(108, 117, 125, 0.08); /* Secondary color with transparency */
+      border-radius: 50%;
+      animation: floatEffect 12s ease-in-out infinite reverse;
+      z-index: 0;
+    }
+
+    .bg-square {
+        position: absolute;
+        top: 30%;
+        right: 0;
+        width: 80px;
+        height: 80px;
+        background: rgba(13, 110, 253, 0.05);
+        transform: rotate(45deg);
+        animation: rotateAndFloat 15s linear infinite;
+        z-index: 0;
+    }
+
+    @keyframes floatEffect {
+      0% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(20px) translateX(10px); }
+      100% { transform: translateY(0px) translateX(0px); }
+    }
+
+    @keyframes rotateAndFloat {
+        0% { transform: rotate(0deg) translateY(0px); }
+        50% { transform: rotate(180deg) translateY(15px); }
+        100% { transform: rotate(360deg) translateY(0px); }
+    }
+
+    /* Scroll to Top Button */
+    #scrollToTopBtn {
+      display: none; /* Hidden by default */
+      position: fixed; /* Fixed position */
+      bottom: 30px; /* Place at the bottom */
+      right: 30px; /* Place at the right */
+      z-index: 99; /* Make sure it does not overlap */
+      border: none; /* Remove borders */
+      outline: none; /* Remove outline */
+      background-color: var(--accent-color-1); /* Green background */
+      color: white; /* White text */
+      cursor: pointer; /* Add a mouse pointer on hover */
+      padding: 15px; /* Some padding */
+      border-radius: 50%; /* Rounded corners */
+      font-size: 18px; /* Increase font size */
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    #scrollToTopBtn:hover {
+      background-color: #218838; /* Darker green on hover */
+      transform: translateY(-3px);
+    }
+
+    /* Dynamic Welcome Message */
+    .welcome-message {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 1.1rem;
+        color: var(--dark-text);
+        font-weight: 600;
+        opacity: 0;
+        animation: fadeIn 1s ease-out forwards;
+        animation-delay: 0.5s;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .container {
+        padding: 30px;
+        margin-top: 30px;
+        margin-bottom: 30px;
+      }
+      h2 {
+        font-size: 1.8rem;
+      }
+      .lead {
+        font-size: 1rem;
+      }
+      #scrollToTopBtn {
+        padding: 12px;
+        font-size: 16px;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-circle-1"></div>
+  <div class="bg-circle-2"></div>
+  <div class="bg-square"></div>
+
+  <div class="welcome-message" id="welcomeMessage"></div>
+
+  <div class="container">
+    <h2 class="text-center mb-4">🩺 Building a Symptom-Based Disease Diagnosis Web App</h2>
+    <p class="lead text-center">With increasing importance of remote healthcare, we built a web app using Flask and Machine Learning to diagnose diseases based on symptoms.</p>
+
+    <h3 class="mt-5">The Problem</h3>
+    <p>It’s often challenging to accurately identify diseases, especially when various conditions share similar or overlapping symptoms. This complexity can lead to delayed diagnoses and treatment. Our core aim was to address this by developing a smart, intuitive, and highly accessible platform that can assist users in narrowing down potential conditions based on their reported symptoms.</p>
+
+    <h3 class="mt-5">The Solution</h3>
+    <ol>
+      <li><strong>Symptom Input:</strong> Our application supports a wide variety of symptoms, allowing users to select from a comprehensive list. The user interface is designed to be clean and intuitive, making the input process seamless and user-friendly, even for those with limited technical proficiency.</li>
+      <li><strong>ML Model Integration:</strong> At the heart of our solution is a robust Machine Learning model, specifically a Decision Tree classifier. This model was meticulously trained on an extensive dataset of symptom-disease relationships, enabling it to recognize complex patterns and correlations.</li>
+      <li><strong>Instant Prediction:</strong> Upon submitting symptoms, the application provides an instant diagnosis. The predictive output is clear and concise, indicating the most probable disease, allowing users to quickly gain insight into their potential health condition.</li>
+      <li><strong>Comprehensive Information:</strong> Beyond just the diagnosis, our platform offers a wealth of relevant information for each predicted disease. This includes crucial precautions to take, recommended medicines, dietary advice, and even suggested workouts or physical activities, providing a holistic health guide.</li>
+    </ol>
+
+    <h3 class="mt-5">Key Features</h3>
+    <ul>
+      <li><strong>User-Friendly UI:</strong> Designed with a modern, responsive layout ensuring optimal viewing and interaction across various devices, from desktops to mobile phones.</li>
+      <li><strong>Accurate Predictions:</strong> Powered by advanced ML insights, the application strives for high diagnostic accuracy, helping users make informed decisions about their health.</li>
+      <li><strong>Detailed Output:</strong> Provides all essential health information at a glance, eliminating the need to search multiple sources for disease management.</li>
+      <li><strong>Educational Blog:</strong> Integrated within the platform, our blog offers valuable articles and insights into various health facts, disease prevention, and wellness tips, fostering a healthier community.</li>
+    </ul>
+
+    <h3 class="mt-5">Conclusion</h3>
+    <p>By seamlessly integrating Artificial Intelligence with remote healthcare solutions, our web application empowers users with critical health knowledge and facilitates faster, more efficient diagnoses. This accessibility means that vital health insights are available from anywhere, at any time, marking a significant step forward in personal health management and early intervention.</p>
+
+    <div class="text-center">
+        <a href="javascript:history.back()" class="btn-back">← Go Back</a>
+    </div>
+  </div>
+
+  <button onclick="scrollToTop()" id="scrollToTopBtn" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // --- Scroll to Top Button Functionality ---
+    const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+
+    // When the user scrolls down 20px from the top of the document, show the button
+    window.onscroll = function() {
+      if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+        scrollToTopBtn.style.display = "block";
+      } else {
+        scrollToTopBtn.style.display = "none";
+      }
+    };
+
+    // When the user clicks on the button, scroll to the top of the document
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth' // Smooth scroll
+      });
+    }
+
+    // --- Dynamic Welcome Message ---
+    const welcomeMessageElement = document.getElementById("welcomeMessage");
+    const now = new Date();
+    const hours = now.getHours();
+    let greeting;
+
+    if (hours < 12) {
+      greeting = "Good morning! Thanks for visiting our blog.";
+    } else if (hours < 18) {
+      greeting = "Good afternoon! We hope you find this insightful.";
+    } else {
+      greeting = "Good evening! Enjoy reading about our project.";
+    }
+
+    welcomeMessageElement.textContent = greeting;
+
+    // Optional: Add a subtle animation to elements on scroll
+    document.addEventListener('DOMContentLoaded', () => {
+      const elementsToAnimate = document.querySelectorAll('h3, p, ol, ul');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+            entry.target.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.unobserve(entry.target); // Stop observing once animated
+          }
+        });
+      }, { threshold: 0.1 }); // Trigger when 10% of the element is visible
+
+      elementsToAnimate.forEach(element => {
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(20px)';
+        observer.observe(element);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,778 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Health Advisor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #4a5568 !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand i {
+            font-size: 2rem;
+            color: #667eea;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #4a5568 !important;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: #667eea;
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 4rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Main Card */
+        .main-card {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 3rem;
+            margin: 2rem 0;
+            border: none;
+            transform: translateY(-50px);
+        }
+
+        .card-title {
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Form Styling */
+        .symptom-input-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .symptom-input {
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .symptom-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+
+        .mic-button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .mic-button:hover {
+            background: #5a67d8;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .predict-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Suggestions */
+        .suggestions-list {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .suggestion-item {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .suggestion-item:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Results Section */
+        .results-section {
+            margin-top: 3rem;
+            padding: 2rem 0;
+        }
+
+        .results-title {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .result-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .result-btn {
+            background: white;
+            border: none;
+            border-radius: 20px;
+            padding: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #4a5568;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .result-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .result-btn.disease { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+        .result-btn.description { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        .result-btn.precaution { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+        .result-btn.medication { background: linear-gradient(135deg, #ff8a80 0%, #ea8d8d 100%); }
+        .result-btn.workout { background: linear-gradient(135deg, #c3f0ca 0%, #a8e6cf 100%); }
+        .result-btn.diet { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); }
+
+        /* Modal Styling */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px 20px 0 0;
+            padding: 1.5rem;
+        }
+
+        .modal-title {
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+
+        .modal-body {
+            padding: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            color: #4a5568;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .back-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .main-card {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .result-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Symptom Note */
+        .symptom-note {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            margin-top: 1rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .symptom-note i {
+            color: #667eea;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button (only show on results page) -->
+    <a href="javascript:history.back()" class="back-btn" id="backBtn" style="display: none;">
+        <i class="bi bi-arrow-left"></i> Back
+    </a>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-heart-pulse"></i>
+                Smart Health Advisor
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/developer">Developer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/blog">Blog</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title animate-fade-in">AI-Powered Health Diagnosis</h1>
+            <p class="hero-subtitle animate-fade-in">Get instant health insights based on your symptoms</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="main-card animate-fade-in">
+                    <h2 class="card-title">
+                        <i class="bi bi-search-heart"></i>
+                        Symptom Analysis
+                    </h2>
+
+                    <form action="/predict" method="POST">
+                        <div class="symptom-input-group">
+                            <input type="text"
+                                   name="symptoms"
+                                   id="symptoms"
+                                   class="symptom-input"
+                                   placeholder="Enter your symptoms here..."
+                                   autocomplete="off"
+                                   required>
+                            <button type="button" id="startSpeechRecognition" class="mic-button">
+                                <i class="bi bi-mic-fill"></i>
+                            </button>
+                            <ul id="suggestions" class="suggestions-list list-group position-absolute w-100" style="display: none;"></ul>
+                        </div>
+
+                        <div class="symptom-note">
+                            <i class="bi bi-info-circle-fill"></i>
+                            <strong>Tip:</strong> Separate each symptom with a comma. Example: <em>fever, headache, cough</em>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="predict-btn">
+                                <i class="bi bi-cpu"></i>
+                                Analyze Symptoms
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    {% if predicted_disease %}
+    <section class="results-section">
+        <div class="container">
+            <h2 class="results-title animate-fade-in">
+                <i class="bi bi-clipboard-pulse"></i>
+                Your Health Analysis
+            </h2>
+
+            <div class="result-buttons animate-fade-in">
+                <button class="result-btn disease" data-bs-toggle="modal" data-bs-target="#diseaseModal">
+                    <i class="bi bi-bug"></i><br>
+                    Predicted Disease
+                </button>
+                <button class="result-btn description" data-bs-toggle="modal" data-bs-target="#descriptionModal">
+                    <i class="bi bi-file-text"></i><br>
+                    Description
+                </button>
+                <button class="result-btn precaution" data-bs-toggle="modal" data-bs-target="#precautionModal">
+                    <i class="bi bi-shield-check"></i><br>
+                    Precautions
+                </button>
+                <button class="result-btn medication" data-bs-toggle="modal" data-bs-target="#medicationsModal">
+                    <i class="bi bi-capsule"></i><br>
+                    Medications
+                </button>
+                <button class="result-btn workout" data-bs-toggle="modal" data-bs-target="#workoutsModal">
+                    <i class="bi bi-heart"></i><br>
+                    Exercises
+                </button>
+                <button class="result-btn diet" data-bs-toggle="modal" data-bs-target="#dietsModal">
+                    <i class="bi bi-apple"></i><br>
+                    Diet Plan
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Show back button when results are displayed
+        document.getElementById('backBtn').style.display = 'block';
+    </script>
+    {% endif %}
+
+    <!-- Modals -->
+    <!-- Disease Modal -->
+    <div class="modal fade" id="diseaseModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-bug"></i>
+                        Predicted Disease
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <h4>{{ predicted_disease }}</h4>
+                        <p class="mb-0">Based on your symptoms, this is the most likely condition.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Description Modal -->
+    <div class="modal fade" id="descriptionModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-file-text"></i>
+                        Disease Description
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>{{ dis_des }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Precaution Modal -->
+    <div class="modal fade" id="precautionModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-shield-check"></i>
+                        Recommended Precautions
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group list-group-flush">
+                        {% for precaution in my_precautions %}
+                        <li class="list-group-item">
+                            <i class="bi bi-check-circle text-success me-2"></i>
+                            {{ precaution }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medications Modal -->
+    <div class="modal fade" id="medicationsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-capsule"></i>
+                        Recommended Medications
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <strong>Important:</strong> Consult a healthcare professional before taking any medication.
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        {% for medication in medications %}
+                        <li class="list-group-item">
+                            <i class="bi bi-capsule text-primary me-2"></i>
+                            {{ medication }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workouts Modal -->
+    <div class="modal fade" id="workoutsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-heart"></i>
+                        Recommended Exercises
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group list-group-flush">
+                        {% for exercise in workout %}
+                        <li class="list-group-item">
+                            <i class="bi bi-heart text-danger me-2"></i>
+                            {{ exercise }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diets Modal -->
+    <div class="modal fade" id="dietsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-apple"></i>
+                        Recommended Diet Plan
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group list-group-flush">
+                        {% for diet in my_diet %}
+                        <li class="list-group-item">
+                            <i class="bi bi-apple text-success me-2"></i>
+                            {{ diet }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Speech Status Modal -->
+    <div class="modal fade" id="speechStatusModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-mic"></i>
+                        Speech Recognition
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center" id="speechModalBody">
+                    <!-- Content filled by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Smart Health Advisor. All rights reserved.</p>
+            <p><small>This tool is for informational purposes only. Always consult with healthcare professionals.</small></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Symptom list for autocomplete
+        const symptomList = [
+            "itching", "skin_rash", "nodal_skin_eruptions", "continuous_sneezing", "shivering", "chills", "joint_pain",
+            "stomach_pain", "acidity", "ulcers_on_tongue", "muscle_wasting", "vomiting", "burning_micturition",
+            "spotting_urination", "fatigue", "weight_gain", "anxiety", "cold_hands_and_feets", "mood_swings", "weight_loss",
+            "restlessness", "lethargy", "patches_in_throat", "irregular_sugar_level", "cough", "high_fever", "sunken_eyes",
+            "breathlessness", "sweating", "dehydration", "indigestion", "headache", "yellowish_skin", "dark_urine", "nausea",
+            "loss_of_appetite", "pain_behind_the_eyes", "back_pain", "constipation", "abdominal_pain", "diarrhoea",
+            "mild_fever", "yellow_urine", "yellowing_of_eyes", "acute_liver_failure", "fluid_overload", "swelling_of_stomach",
+            "swelled_lymph_nodes", "malaise", "blurred_and_distorted_vision", "phlegm", "throat_irritation", "redness_of_eyes",
+            "sinus_pressure", "runny_nose", "congestion", "chest_pain", "weakness_in_limbs", "fast_heart_rate",
+            "pain_during_bowel_movements", "pain_in_anal_region", "bloody_stool", "irritation_in_anus", "neck_pain",
+            "dizziness", "cramps", "bruising", "obesity", "swollen_legs", "swollen_blood_vessels", "puffy_face_and_eyes",
+            "enlarged_thyroid", "brittle_nails", "swollen_extremeties", "excessive_hunger", "extra_marital_contacts",
+            "drying_and_tingling_lips", "slurred_speech", "knee_pain", "hip_joint_pain", "muscle_weakness", "stiff_neck",
+            "swelling_joints", "movement_stiffness", "spinning_movements", "loss_of_balance", "unsteadiness",
+            "weakness_of_one_body_side", "loss_of_smell", "bladder_discomfort", "foul_smell_of_urine",
+            "continuous_feel_of_urine", "passage_of_gases", "internal_itching", "toxic_look_(typhos)", "depression",
+            "irritability", "muscle_pain", "altered_sensorium", "red_spots_over_body"
+        ];
+
+        // Elements
+        const inputField = document.getElementById('symptoms');
+        const suggestionBox = document.getElementById('suggestions');
+        const micButton = document.getElementById('startSpeechRecognition');
+        const speechModal = new bootstrap.Modal(document.getElementById('speechStatusModal'));
+        const speechModalBody = document.getElementById('speechModalBody');
+
+        // Autocomplete functionality
+        inputField.addEventListener('input', showSuggestions);
+
+        function showSuggestions() {
+            const query = inputField.value.toLowerCase().split(',').pop().trim();
+            suggestionBox.innerHTML = '';
+
+            if (!query) {
+                suggestionBox.style.display = 'none';
+                return;
+            }
+
+            const suggestions = symptomList.filter(symptom =>
+                symptom.toLowerCase().includes(query)
+            ).slice(0, 5);
+
+            if (suggestions.length === 0) {
+                suggestionBox.style.display = 'none';
+                return;
+            }
+
+            suggestions.forEach(symptom => {
+                const li = document.createElement('li');
+                li.className = 'suggestion-item list-group-item';
+                li.textContent = symptom;
+                li.onclick = () => {
+                    const parts = inputField.value.split(',');
+                    parts[parts.length - 1] = ` ${symptom}`;
+                    inputField.value = parts.join(',').trim();
+                    suggestionBox.style.display = 'none';
+                };
+                suggestionBox.appendChild(li);
+            });
+
+            suggestionBox.style.display = 'block';
+        }
+
+        // Hide suggestions when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!inputField.contains(e.target) && !suggestionBox.contains(e.target)) {
+                suggestionBox.style.display = 'none';
+            }
+        });
+
+        // Speech Recognition
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            micButton.addEventListener('click', () => {
+                recognition.start();
+                speechModalBody.innerHTML = `
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;"></div>
+                        <p class="mb-2 fw-bold text-primary">Listening...</p>
+                        <button id="cancelSpeech" class="btn btn-outline-danger">Cancel</button>
+                    </div>
+                `;
+                speechModal.show();
+
+                setTimeout(() => {
+                    document.getElementById('cancelSpeech').onclick = () => {
+                        recognition.abort();
+                        speechModal.hide();
+                    };
+                }, 200);
+            });
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript.toLowerCase();
+                inputField.value = transcript;
+                speechModalBody.innerHTML = `
+                    <div class="text-center">
+                        <i class="bi bi-check-circle text-success" style="font-size: 3rem;"></i>
+                        <p class="mt-2 fw-bold text-success">Speech captured successfully!</p>
+                    </div>
+                `;
+                setTimeout(() => speechModal.hide(), 1500);
+            };
+
+            recognition.onerror = () => {
+                speechModalBody.innerHTML = `
+                    <div class="text-center">
+                        <i class="bi bi-x-circle text-danger" style="font-size: 3rem;"></i>
+                        <p class="mt-2 fw-bold text-danger">Speech recognition error</p>
+                    </div>
+                `;
+                setTimeout(() => speechModal.hide(), 1500);
+            };
+        } else {
+            micButton.style.display = 'none';
+        }
+
+        // Smooth scrolling for results
+        {% if predicted_disease %}
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.querySelector('.results-section').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }, 500);
+        });
+        {% endif %}
+    </script>
+</body>
+</html>
